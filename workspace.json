@@ -1,0 +1,662 @@
+{
+  "configuration" : { },
+  "description" : "C1 (Context) and C2 (Container) diagrams",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr-ui",
+  "lastModifiedDate" : "2026-02-03T07:50:23Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Writes drafts and publishes finished articles.",
+      "id" : "1",
+      "name" : "Publisher",
+      "properties" : {
+        "structurizr.dsl.identifier" : "publisher"
+      },
+      "relationships" : [ {
+        "description" : "Drafts and publishes articles",
+        "destinationId" : "4",
+        "id" : "22",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Drafts and publishes articles",
+        "destinationId" : "3",
+        "id" : "23",
+        "linkedRelationshipId" : "22",
+        "sourceId" : "1",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Reads articles, posts comments, and subscribes to the newsletter.",
+      "id" : "2",
+      "name" : "Reader",
+      "properties" : {
+        "structurizr.dsl.identifier" : "reader"
+      },
+      "relationships" : [ {
+        "description" : "Reads, comments, subscribes",
+        "destinationId" : "5",
+        "id" : "24",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Reads, comments, subscribes",
+        "destinationId" : "3",
+        "id" : "25",
+        "linkedRelationshipId" : "24",
+        "sourceId" : "2",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "Internal publisher web UI to draft and publish articles.",
+        "documentation" : { },
+        "id" : "4",
+        "name" : "Webapp",
+        "properties" : {
+          "structurizr.dsl.identifier" : "webapp"
+        },
+        "relationships" : [ {
+          "description" : "Save/retrieve drafts",
+          "destinationId" : "6",
+          "id" : "26",
+          "sourceId" : "4",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Publish article",
+          "destinationId" : "7",
+          "id" : "28",
+          "sourceId" : "4",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container,Web",
+        "technology" : "Web Application"
+      }, {
+        "description" : "Public reader website to browse articles, comment, and subscribe.",
+        "documentation" : { },
+        "id" : "5",
+        "name" : "Website",
+        "properties" : {
+          "structurizr.dsl.identifier" : "website"
+        },
+        "relationships" : [ {
+          "description" : "Fetch latest/highlighted articles",
+          "destinationId" : "9",
+          "id" : "34",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Post/retrieve comments",
+          "destinationId" : "10",
+          "id" : "35",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Subscribe/unsubscribe",
+          "destinationId" : "11",
+          "id" : "38",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Share article links",
+          "destinationId" : "20",
+          "id" : "45",
+          "sourceId" : "5",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container,Web",
+        "technology" : "Web Application"
+      }, {
+        "description" : "Stores and retrieves article drafts.",
+        "documentation" : { },
+        "id" : "6",
+        "name" : "DraftService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "draftService"
+        },
+        "relationships" : [ {
+          "description" : "Read/write drafts",
+          "destinationId" : "13",
+          "id" : "27",
+          "sourceId" : "6",
+          "tags" : "Relationship",
+          "technology" : "DB"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Finalises publication of articles.",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "PublisherService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "publisherService"
+        },
+        "relationships" : [ {
+          "description" : "Filter profanity",
+          "destinationId" : "8",
+          "id" : "29",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Enqueue approved article",
+          "destinationId" : "18",
+          "id" : "31",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "Async message"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Filters inappropriate language and manages prohibited words.",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "ProfanityService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "profanityService"
+        },
+        "relationships" : [ {
+          "description" : "Read/write prohibited words",
+          "destinationId" : "16",
+          "id" : "30",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "DB"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Serves published articles and reacts to new publications.",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "ArticleService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "articleService"
+        },
+        "relationships" : [ {
+          "description" : "Subscribes/consumes new articles",
+          "destinationId" : "18",
+          "id" : "32",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "Async message"
+        }, {
+          "description" : "Read/write articles",
+          "destinationId" : "14",
+          "id" : "33",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "DB"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Creates and retrieves comments.",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "CommentService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "commentService"
+        },
+        "relationships" : [ {
+          "description" : "Filter profanity",
+          "destinationId" : "8",
+          "id" : "36",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Read/write comments",
+          "destinationId" : "15",
+          "id" : "37",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "DB"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Manages newsletter subscriptions.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "SubscriberService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "subscriberService"
+        },
+        "relationships" : [ {
+          "description" : "Read/write subscribers",
+          "destinationId" : "17",
+          "id" : "39",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "DB"
+        }, {
+          "description" : "Enqueue new subscriber",
+          "destinationId" : "19",
+          "id" : "40",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "Async message"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Sends daily newsletters to active subscribers.",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "NewsletterService",
+        "properties" : {
+          "structurizr.dsl.identifier" : "newsletterService"
+        },
+        "relationships" : [ {
+          "description" : "Get recent articles",
+          "destinationId" : "9",
+          "id" : "41",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Get active subscribers",
+          "destinationId" : "11",
+          "id" : "42",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Send newsletter emails",
+          "destinationId" : "21",
+          "id" : "43",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SMTP/API"
+        } ],
+        "tags" : "Element,Container,Service",
+        "technology" : "Microservice"
+      }, {
+        "description" : "Stores drafts.",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "DraftDatabase",
+        "properties" : {
+          "structurizr.dsl.identifier" : "draftDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Database"
+      }, {
+        "description" : "Stores published articles.",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "ArticleDatabase",
+        "properties" : {
+          "structurizr.dsl.identifier" : "articleDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Database"
+      }, {
+        "description" : "Stores comments.",
+        "documentation" : { },
+        "id" : "15",
+        "name" : "CommentDatabase",
+        "properties" : {
+          "structurizr.dsl.identifier" : "commentDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Database"
+      }, {
+        "description" : "Stores prohibited words.",
+        "documentation" : { },
+        "id" : "16",
+        "name" : "ProfanityDatabase",
+        "properties" : {
+          "structurizr.dsl.identifier" : "profanityDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Database"
+      }, {
+        "description" : "Stores subscriber data.",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "SubscriberDatabase",
+        "properties" : {
+          "structurizr.dsl.identifier" : "subscriberDb"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "Database"
+      }, {
+        "description" : "Queue for newly approved articles.",
+        "documentation" : { },
+        "id" : "18",
+        "name" : "ArticleQueue",
+        "properties" : {
+          "structurizr.dsl.identifier" : "articleQueue"
+        },
+        "tags" : "Element,Container,Queue",
+        "technology" : "Message Queue"
+      }, {
+        "description" : "Queue for new subscribers.",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "SubscriberQueue",
+        "properties" : {
+          "structurizr.dsl.identifier" : "subscriberQueue"
+        },
+        "tags" : "Element,Container,Queue",
+        "technology" : "Message Queue"
+      } ],
+      "description" : "Positive news website and newsletter platform.",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "HappyHeadlines",
+      "properties" : {
+        "structurizr.dsl.identifier" : "hh"
+      },
+      "relationships" : [ {
+        "description" : "Send newsletter emails",
+        "destinationId" : "21",
+        "id" : "44",
+        "linkedRelationshipId" : "43",
+        "sourceId" : "3",
+        "technology" : "SMTP/API"
+      }, {
+        "description" : "Share article links",
+        "destinationId" : "20",
+        "id" : "46",
+        "linkedRelationshipId" : "45",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Where readers share articles.",
+      "documentation" : { },
+      "id" : "20",
+      "name" : "Social Media Platforms",
+      "properties" : {
+        "structurizr.dsl.identifier" : "socialMedia"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Delivers newsletters to subscriber inboxes.",
+      "documentation" : { },
+      "id" : "21",
+      "name" : "Email Delivery Provider",
+      "properties" : {
+        "structurizr.dsl.identifier" : "emailDelivery"
+      },
+      "tags" : "Element,Software System,External"
+    } ]
+  },
+  "name" : "HappyHeadlines",
+  "properties" : {
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "3",
+    "structurizr.inspection.warning" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICJIYXBweUhlYWRsaW5lcyIgIkMxIChDb250ZXh0KSBhbmQgQzIgKENvbnRhaW5lcikgZGlhZ3JhbXMiIHsKCiAgbW9kZWwgewogICAgcHVibGlzaGVyID0gcGVyc29uICJQdWJsaXNoZXIiICJXcml0ZXMgZHJhZnRzIGFuZCBwdWJsaXNoZXMgZmluaXNoZWQgYXJ0aWNsZXMuIgogICAgcmVhZGVyID0gcGVyc29uICJSZWFkZXIiICJSZWFkcyBhcnRpY2xlcywgcG9zdHMgY29tbWVudHMsIGFuZCBzdWJzY3JpYmVzIHRvIHRoZSBuZXdzbGV0dGVyLiIKCiAgICBoaCA9IHNvZnR3YXJlU3lzdGVtICJIYXBweUhlYWRsaW5lcyIgIlBvc2l0aXZlIG5ld3Mgd2Vic2l0ZSBhbmQgbmV3c2xldHRlciBwbGF0Zm9ybS4iIHsKCiAgICAgIHdlYmFwcCA9IGNvbnRhaW5lciAiV2ViYXBwIiAiSW50ZXJuYWwgcHVibGlzaGVyIHdlYiBVSSB0byBkcmFmdCBhbmQgcHVibGlzaCBhcnRpY2xlcy4iICJXZWIgQXBwbGljYXRpb24iIHsKICAgICAgICB0YWdzICJXZWIiCiAgICAgIH0KCiAgICAgIHdlYnNpdGUgPSBjb250YWluZXIgIldlYnNpdGUiICJQdWJsaWMgcmVhZGVyIHdlYnNpdGUgdG8gYnJvd3NlIGFydGljbGVzLCBjb21tZW50LCBhbmQgc3Vic2NyaWJlLiIgIldlYiBBcHBsaWNhdGlvbiIgewogICAgICAgIHRhZ3MgIldlYiIKICAgICAgfQoKICAgICAgZHJhZnRTZXJ2aWNlID0gY29udGFpbmVyICJEcmFmdFNlcnZpY2UiICJTdG9yZXMgYW5kIHJldHJpZXZlcyBhcnRpY2xlIGRyYWZ0cy4iICJNaWNyb3NlcnZpY2UiIHsKICAgICAgICB0YWdzICJTZXJ2aWNlIgogICAgICB9CgogICAgICBwdWJsaXNoZXJTZXJ2aWNlID0gY29udGFpbmVyICJQdWJsaXNoZXJTZXJ2aWNlIiAiRmluYWxpc2VzIHB1YmxpY2F0aW9uIG9mIGFydGljbGVzLiIgIk1pY3Jvc2VydmljZSIgewogICAgICAgIHRhZ3MgIlNlcnZpY2UiCiAgICAgIH0KCiAgICAgIHByb2Zhbml0eVNlcnZpY2UgPSBjb250YWluZXIgIlByb2Zhbml0eVNlcnZpY2UiICJGaWx0ZXJzIGluYXBwcm9wcmlhdGUgbGFuZ3VhZ2UgYW5kIG1hbmFnZXMgcHJvaGliaXRlZCB3b3Jkcy4iICJNaWNyb3NlcnZpY2UiIHsKICAgICAgICB0YWdzICJTZXJ2aWNlIgogICAgICB9CgogICAgICBhcnRpY2xlU2VydmljZSA9IGNvbnRhaW5lciAiQXJ0aWNsZVNlcnZpY2UiICJTZXJ2ZXMgcHVibGlzaGVkIGFydGljbGVzIGFuZCByZWFjdHMgdG8gbmV3IHB1YmxpY2F0aW9ucy4iICJNaWNyb3NlcnZpY2UiIHsKICAgICAgICB0YWdzICJTZXJ2aWNlIgogICAgICB9CgogICAgICBjb21tZW50U2VydmljZSA9IGNvbnRhaW5lciAiQ29tbWVudFNlcnZpY2UiICJDcmVhdGVzIGFuZCByZXRyaWV2ZXMgY29tbWVudHMuIiAiTWljcm9zZXJ2aWNlIiB7CiAgICAgICAgdGFncyAiU2VydmljZSIKICAgICAgfQoKICAgICAgc3Vic2NyaWJlclNlcnZpY2UgPSBjb250YWluZXIgIlN1YnNjcmliZXJTZXJ2aWNlIiAiTWFuYWdlcyBuZXdzbGV0dGVyIHN1YnNjcmlwdGlvbnMuIiAiTWljcm9zZXJ2aWNlIiB7CiAgICAgICAgdGFncyAiU2VydmljZSIKICAgICAgfQoKICAgICAgbmV3c2xldHRlclNlcnZpY2UgPSBjb250YWluZXIgIk5ld3NsZXR0ZXJTZXJ2aWNlIiAiU2VuZHMgZGFpbHkgbmV3c2xldHRlcnMgdG8gYWN0aXZlIHN1YnNjcmliZXJzLiIgIk1pY3Jvc2VydmljZSIgewogICAgICAgIHRhZ3MgIlNlcnZpY2UiCiAgICAgIH0KCiAgICAgIGRyYWZ0RGIgPSBjb250YWluZXIgIkRyYWZ0RGF0YWJhc2UiICJTdG9yZXMgZHJhZnRzLiIgIkRhdGFiYXNlIiB7CiAgICAgICAgdGFncyAiRGF0YWJhc2UiCiAgICAgIH0KCiAgICAgIGFydGljbGVEYiA9IGNvbnRhaW5lciAiQXJ0aWNsZURhdGFiYXNlIiAiU3RvcmVzIHB1Ymxpc2hlZCBhcnRpY2xlcy4iICJEYXRhYmFzZSIgewogICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICB9CgogICAgICBjb21tZW50RGIgPSBjb250YWluZXIgIkNvbW1lbnREYXRhYmFzZSIgIlN0b3JlcyBjb21tZW50cy4iICJEYXRhYmFzZSIgewogICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICB9CgogICAgICBwcm9mYW5pdHlEYiA9IGNvbnRhaW5lciAiUHJvZmFuaXR5RGF0YWJhc2UiICJTdG9yZXMgcHJvaGliaXRlZCB3b3Jkcy4iICJEYXRhYmFzZSIgewogICAgICAgIHRhZ3MgIkRhdGFiYXNlIgogICAgICB9CgogICAgICBzdWJzY3JpYmVyRGIgPSBjb250YWluZXIgIlN1YnNjcmliZXJEYXRhYmFzZSIgIlN0b3JlcyBzdWJzY3JpYmVyIGRhdGEuIiAiRGF0YWJhc2UiIHsKICAgICAgICB0YWdzICJEYXRhYmFzZSIKICAgICAgfQoKICAgICAgYXJ0aWNsZVF1ZXVlID0gY29udGFpbmVyICJBcnRpY2xlUXVldWUiICJRdWV1ZSBmb3IgbmV3bHkgYXBwcm92ZWQgYXJ0aWNsZXMuIiAiTWVzc2FnZSBRdWV1ZSIgewogICAgICAgIHRhZ3MgIlF1ZXVlIgogICAgICB9CgogICAgICBzdWJzY3JpYmVyUXVldWUgPSBjb250YWluZXIgIlN1YnNjcmliZXJRdWV1ZSIgIlF1ZXVlIGZvciBuZXcgc3Vic2NyaWJlcnMuIiAiTWVzc2FnZSBRdWV1ZSIgewogICAgICAgIHRhZ3MgIlF1ZXVlIgogICAgICB9CiAgICB9CgogICAgLy8gT3B0aW9uYWwgZXh0ZXJuYWxzIGZvciBDMQogICAgc29jaWFsTWVkaWEgPSBzb2Z0d2FyZVN5c3RlbSAiU29jaWFsIE1lZGlhIFBsYXRmb3JtcyIgIldoZXJlIHJlYWRlcnMgc2hhcmUgYXJ0aWNsZXMuIiB7CiAgICAgIHRhZ3MgIkV4dGVybmFsIgogICAgfQoKICAgIGVtYWlsRGVsaXZlcnkgPSBzb2Z0d2FyZVN5c3RlbSAiRW1haWwgRGVsaXZlcnkgUHJvdmlkZXIiICJEZWxpdmVycyBuZXdzbGV0dGVycyB0byBzdWJzY3JpYmVyIGluYm94ZXMuIiB7CiAgICAgIHRhZ3MgIkV4dGVybmFsIgogICAgfQoKICAgIC8vIC0tLS0gUmVsYXRpb25zaGlwcyAoYXMgZGVzY3JpYmVkKSAtLS0tCgogICAgcHVibGlzaGVyIC0+IHdlYmFwcCAiRHJhZnRzIGFuZCBwdWJsaXNoZXMgYXJ0aWNsZXMiICJIVFRQUyIKICAgIHJlYWRlciAtPiB3ZWJzaXRlICJSZWFkcywgY29tbWVudHMsIHN1YnNjcmliZXMiICJIVFRQUyIKCiAgICB3ZWJhcHAgLT4gZHJhZnRTZXJ2aWNlICJTYXZlL3JldHJpZXZlIGRyYWZ0cyIgIkhUVFBTIgogICAgZHJhZnRTZXJ2aWNlIC0+IGRyYWZ0RGIgIlJlYWQvd3JpdGUgZHJhZnRzIiAiREIiCgogICAgd2ViYXBwIC0+IHB1Ymxpc2hlclNlcnZpY2UgIlB1Ymxpc2ggYXJ0aWNsZSIgIkhUVFBTIgogICAgcHVibGlzaGVyU2VydmljZSAtPiBwcm9mYW5pdHlTZXJ2aWNlICJGaWx0ZXIgcHJvZmFuaXR5IiAiSFRUUFMiCiAgICBwcm9mYW5pdHlTZXJ2aWNlIC0+IHByb2Zhbml0eURiICJSZWFkL3dyaXRlIHByb2hpYml0ZWQgd29yZHMiICJEQiIKICAgIHB1Ymxpc2hlclNlcnZpY2UgLT4gYXJ0aWNsZVF1ZXVlICJFbnF1ZXVlIGFwcHJvdmVkIGFydGljbGUiICJBc3luYyBtZXNzYWdlIgoKICAgIGFydGljbGVTZXJ2aWNlIC0+IGFydGljbGVRdWV1ZSAiU3Vic2NyaWJlcy9jb25zdW1lcyBuZXcgYXJ0aWNsZXMiICJBc3luYyBtZXNzYWdlIgogICAgYXJ0aWNsZVNlcnZpY2UgLT4gYXJ0aWNsZURiICJSZWFkL3dyaXRlIGFydGljbGVzIiAiREIiCiAgICB3ZWJzaXRlIC0+IGFydGljbGVTZXJ2aWNlICJGZXRjaCBsYXRlc3QvaGlnaGxpZ2h0ZWQgYXJ0aWNsZXMiICJIVFRQUyIKCiAgICB3ZWJzaXRlIC0+IGNvbW1lbnRTZXJ2aWNlICJQb3N0L3JldHJpZXZlIGNvbW1lbnRzIiAiSFRUUFMiCiAgICBjb21tZW50U2VydmljZSAtPiBwcm9mYW5pdHlTZXJ2aWNlICJGaWx0ZXIgcHJvZmFuaXR5IiAiSFRUUFMiCiAgICBjb21tZW50U2VydmljZSAtPiBjb21tZW50RGIgIlJlYWQvd3JpdGUgY29tbWVudHMiICJEQiIKCiAgICB3ZWJzaXRlIC0+IHN1YnNjcmliZXJTZXJ2aWNlICJTdWJzY3JpYmUvdW5zdWJzY3JpYmUiICJIVFRQUyIKICAgIHN1YnNjcmliZXJTZXJ2aWNlIC0+IHN1YnNjcmliZXJEYiAiUmVhZC93cml0ZSBzdWJzY3JpYmVycyIgIkRCIgogICAgc3Vic2NyaWJlclNlcnZpY2UgLT4gc3Vic2NyaWJlclF1ZXVlICJFbnF1ZXVlIG5ldyBzdWJzY3JpYmVyIiAiQXN5bmMgbWVzc2FnZSIKCiAgICBuZXdzbGV0dGVyU2VydmljZSAtPiBhcnRpY2xlU2VydmljZSAiR2V0IHJlY2VudCBhcnRpY2xlcyIgIkhUVFBTIgogICAgbmV3c2xldHRlclNlcnZpY2UgLT4gc3Vic2NyaWJlclNlcnZpY2UgIkdldCBhY3RpdmUgc3Vic2NyaWJlcnMiICJIVFRQUyIKICAgIG5ld3NsZXR0ZXJTZXJ2aWNlIC0+IGVtYWlsRGVsaXZlcnkgIlNlbmQgbmV3c2xldHRlciBlbWFpbHMiICJTTVRQL0FQSSIKCiAgICB3ZWJzaXRlIC0+IHNvY2lhbE1lZGlhICJTaGFyZSBhcnRpY2xlIGxpbmtzIiAiSFRUUFMiCiAgfQoKICB2aWV3cyB7CiAgICBzeXN0ZW1Db250ZXh0IGhoIGMxX2NvbnRleHQgewogICAgICBpbmNsdWRlIHB1Ymxpc2hlcgogICAgICBpbmNsdWRlIHJlYWRlcgogICAgICBpbmNsdWRlIGhoCiAgICAgIGluY2x1ZGUgc29jaWFsTWVkaWEKICAgICAgaW5jbHVkZSBlbWFpbERlbGl2ZXJ5CiAgICAgIGF1dG9sYXlvdXQgbHIKICAgICAgdGl0bGUgIkMxIC0gU3lzdGVtIENvbnRleHQiCiAgICB9CgogICAgY29udGFpbmVyIGhoIGMyX2NvbnRhaW5lcnMgewogICAgICBpbmNsdWRlIHB1Ymxpc2hlcgogICAgICBpbmNsdWRlIHJlYWRlcgogICAgICBpbmNsdWRlICoKICAgICAgYXV0b2xheW91dCBscgogICAgICB0aXRsZSAiQzIgLSBDb250YWluZXJzIgogICAgfQoKICAgIHN0eWxlcyB7CiAgICAgIGVsZW1lbnQgIlBlcnNvbiIgewogICAgICAgIHNoYXBlIHBlcnNvbgogICAgICB9CiAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgIHNoYXBlIHJvdW5kZWRib3gKICAgICAgfQogICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICBzaGFwZSByb3VuZGVkYm94CiAgICAgIH0KICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICBzaGFwZSBjeWxpbmRlcgogICAgICB9CiAgICAgIGVsZW1lbnQgIlF1ZXVlIiB7CiAgICAgICAgc2hhcGUgcm91bmRlZGJveAogICAgICB9CiAgICAgIGVsZW1lbnQgIkV4dGVybmFsIiB7CiAgICAgICAgb3BhY2l0eSA2MAogICAgICB9CiAgICB9CiAgfQp9"
+  },
+  "views" : {
+    "configuration" : {
+      "branding" : { },
+      "lastSavedView" : "c2_containers",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "shape" : "RoundedBox",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "opacity" : 60,
+          "tag" : "External"
+        }, {
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "shape" : "RoundedBox",
+          "tag" : "Queue"
+        }, {
+          "shape" : "RoundedBox",
+          "tag" : "Software System"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 5428,
+        "width" : 3820
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 200,
+        "y" : 430
+      }, {
+        "id" : "2",
+        "x" : 200,
+        "y" : 3384
+      }, {
+        "id" : "4",
+        "x" : 900,
+        "y" : 480
+      }, {
+        "id" : "5",
+        "x" : 900,
+        "y" : 3434
+      }, {
+        "id" : "6",
+        "x" : 1650,
+        "y" : 180
+      }, {
+        "id" : "7",
+        "x" : 1650,
+        "y" : 780
+      }, {
+        "id" : "8",
+        "x" : 2400,
+        "y" : 1380
+      }, {
+        "id" : "9",
+        "x" : 1650,
+        "y" : 1980
+      }, {
+        "id" : "10",
+        "x" : 1650,
+        "y" : 3434
+      }, {
+        "id" : "11",
+        "x" : 1650,
+        "y" : 2834
+      }, {
+        "id" : "12",
+        "x" : 900,
+        "y" : 2834
+      }, {
+        "id" : "13",
+        "x" : 2400,
+        "y" : 180
+      }, {
+        "id" : "14",
+        "x" : 2400,
+        "y" : 1980
+      }, {
+        "id" : "15",
+        "x" : 2400,
+        "y" : 3780
+      }, {
+        "id" : "16",
+        "x" : 3150,
+        "y" : 1380
+      }, {
+        "id" : "17",
+        "x" : 2400,
+        "y" : 3180
+      }, {
+        "id" : "18",
+        "x" : 2400,
+        "y" : 780
+      }, {
+        "id" : "19",
+        "x" : 2400,
+        "y" : 2580
+      }, {
+        "id" : "20",
+        "x" : 1650,
+        "y" : 4888
+      }, {
+        "id" : "21",
+        "x" : 1650,
+        "y" : 4288
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "c2_containers",
+      "name" : "Container View: HappyHeadlines",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "22"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32",
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 1230
+        } ]
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34",
+        "vertices" : [ {
+          "x" : 1350,
+          "y" : 3284
+        } ]
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36",
+        "vertices" : [ {
+          "x" : 2100,
+          "y" : 3284
+        }, {
+          "x" : 2400,
+          "y" : 1830
+        } ]
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43",
+        "vertices" : [ {
+          "x" : 1350,
+          "y" : 3284
+        }, {
+          "x" : 1650,
+          "y" : 4259
+        } ]
+      }, {
+        "id" : "45",
+        "vertices" : [ {
+          "x" : 1650,
+          "y" : 4738
+        } ]
+      } ],
+      "softwareSystemId" : "3",
+      "title" : "C2 - Containers"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "applied" : true,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "dimensions" : {
+        "height" : 1500,
+        "width" : 2300
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 200,
+        "y" : 160
+      }, {
+        "id" : "2",
+        "x" : 200,
+        "y" : 860
+      }, {
+        "id" : "3",
+        "x" : 900,
+        "y" : 560
+      }, {
+        "id" : "20",
+        "x" : 1650,
+        "y" : 260
+      }, {
+        "id" : "21",
+        "x" : 1650,
+        "y" : 860
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "c1_context",
+      "name" : "System Context View: HappyHeadlines",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "23"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "46"
+      } ],
+      "softwareSystemId" : "3",
+      "title" : "C1 - System Context"
+    } ]
+  }
+}

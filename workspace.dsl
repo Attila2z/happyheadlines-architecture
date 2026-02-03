@@ -1,5 +1,3 @@
-!identifiers hierarchical
-
 workspace "HappyHeadlines" "C1 (Context) and C2 (Container) diagrams" {
 
   model {
@@ -73,11 +71,7 @@ workspace "HappyHeadlines" "C1 (Context) and C2 (Container) diagrams" {
       }
     }
 
-    /*
-      Optional externals for C1 (matches “share across social media” and “send newsletter”).
-      If your teacher wants ONLY what is explicitly named as containers, keep these ONLY as software systems (external),
-      or delete them entirely.
-    */
+    // Optional externals for C1
     socialMedia = softwareSystem "Social Media Platforms" "Where readers share articles." {
       tags "External"
     }
@@ -86,53 +80,55 @@ workspace "HappyHeadlines" "C1 (Context) and C2 (Container) diagrams" {
       tags "External"
     }
 
-    ' ---- Relationships (as described) ----
+    // ---- Relationships (as described) ----
 
-    publisher -> hh.webapp "Drafts and publishes articles" "HTTPS"
-    reader -> hh.website "Reads, comments, subscribes" "HTTPS"
+    publisher -> webapp "Drafts and publishes articles" "HTTPS"
+    reader -> website "Reads, comments, subscribes" "HTTPS"
 
-    hh.webapp -> hh.draftService "Save/retrieve drafts" "HTTPS"
-    hh.draftService -> hh.draftDb "Read/write drafts" "DB"
+    webapp -> draftService "Save/retrieve drafts" "HTTPS"
+    draftService -> draftDb "Read/write drafts" "DB"
 
-    hh.webapp -> hh.publisherService "Publish article" "HTTPS"
-    hh.publisherService -> hh.profanityService "Filter profanity" "HTTPS"
-    hh.profanityService -> hh.profanityDb "Read/write prohibited words" "DB"
-    hh.publisherService -> hh.articleQueue "Enqueue approved article" "Async message"
+    webapp -> publisherService "Publish article" "HTTPS"
+    publisherService -> profanityService "Filter profanity" "HTTPS"
+    profanityService -> profanityDb "Read/write prohibited words" "DB"
+    publisherService -> articleQueue "Enqueue approved article" "Async message"
 
-    hh.articleService -> hh.articleQueue "Subscribes/consumes new articles" "Async message"
-    hh.articleService -> hh.articleDb "Read/write articles" "DB"
-    hh.website -> hh.articleService "Fetch latest/highlighted articles" "HTTPS"
+    articleService -> articleQueue "Subscribes/consumes new articles" "Async message"
+    articleService -> articleDb "Read/write articles" "DB"
+    website -> articleService "Fetch latest/highlighted articles" "HTTPS"
 
-    hh.website -> hh.commentService "Post/retrieve comments" "HTTPS"
-    hh.commentService -> hh.profanityService "Filter profanity" "HTTPS"
-    hh.commentService -> hh.commentDb "Read/write comments" "DB"
+    website -> commentService "Post/retrieve comments" "HTTPS"
+    commentService -> profanityService "Filter profanity" "HTTPS"
+    commentService -> commentDb "Read/write comments" "DB"
 
-    hh.website -> hh.subscriberService "Subscribe/unsubscribe" "HTTPS"
-    hh.subscriberService -> hh.subscriberDb "Read/write subscribers" "DB"
-    hh.subscriberService -> hh.subscriberQueue "Enqueue new subscriber" "Async message"
+    website -> subscriberService "Subscribe/unsubscribe" "HTTPS"
+    subscriberService -> subscriberDb "Read/write subscribers" "DB"
+    subscriberService -> subscriberQueue "Enqueue new subscriber" "Async message"
 
-    hh.newsletterService -> hh.articleService "Get recent articles" "HTTPS"
-    hh.newsletterService -> hh.subscriberService "Get active subscribers" "HTTPS"
-    hh.newsletterService -> emailDelivery "Send newsletter emails" "SMTP/API"
+    newsletterService -> articleService "Get recent articles" "HTTPS"
+    newsletterService -> subscriberService "Get active subscribers" "HTTPS"
+    newsletterService -> emailDelivery "Send newsletter emails" "SMTP/API"
 
-    hh.website -> socialMedia "Share article links" "HTTPS"
+    website -> socialMedia "Share article links" "HTTPS"
   }
 
   views {
-    systemContext hh "C1 - System Context" {
+    systemContext hh c1_context {
       include publisher
       include reader
       include hh
       include socialMedia
       include emailDelivery
       autolayout lr
+      title "C1 - System Context"
     }
 
-    container hh "C2 - Containers" {
+    container hh c2_containers {
       include publisher
       include reader
       include *
       autolayout lr
+      title "C2 - Containers"
     }
 
     styles {
